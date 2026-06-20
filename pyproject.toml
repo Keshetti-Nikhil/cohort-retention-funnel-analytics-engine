@@ -1,0 +1,41 @@
+[project]
+name = "cohort-retention-funnel-analytics-engine"
+version = "0.5.0"
+description = "A SQL+Python cohort-retention and funnel engine on 1.2M events showing that blended retention is biased by immature cohorts and that unordered funnels overstate conversion."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Keshetti" }]
+dependencies = ["duckdb>=1.0", "numpy>=1.26", "matplotlib>=3.8", "typer>=0.9", "rich>=13.7", "pydantic>=2.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4", "mypy>=1.8"]
+
+[project.scripts]
+cohort = "cohort.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cohort"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "TID", "PT"]
+ignore = ["B008"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+[[tool.mypy.overrides]]
+module = ["matplotlib.*", "cycler.*", "duckdb.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
